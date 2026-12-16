@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathematics 3 Exams</title>
+<meta name="claude:search" content="Three Mathematics 3 practice exams (easy, medium, advanced) on vectors and mechanics, each with 14 questions for 70 marks. Pick one, solve it against a two-hour countdown timer and type notes under each question. Styled like an exam booklet.">
+<style>
+:root{--bg:#e9edf3;--paper:#fff;--ink:#172033;--blue:#2447a8;--red:#c2364a;--line:#cfd7e6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f131c;--paper:#181e2a;--ink:#e6eaf3;--blue:#8faaf5;--red:#ef7a89;--line:#323b4f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f131c;--paper:#181e2a;--ink:#e6eaf3;--blue:#8faaf5;--red:#ef7a89;--line:#323b4f;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Cambria,Georgia,serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{color:var(--blue);margin:24px 0 4px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);border-radius:6px;padding:8px 18px}
+button.main{background:var(--blue);color:var(--paper)}
+.pick{display:block;width:100%;text-align:left;margin:12px 0;padding:18px}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);border-bottom:2px solid var(--red);z-index:11;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:12}
+#time{font-size:30px;font-weight:bold;font-variant-numeric:tabular-nums}
+#time.low{color:var(--red)}
+article{background:var(--paper);border-left:3px solid var(--red);padding:14px 18px;margin:14px 0}
+article p{margin:0 0 8px;white-space:pre-line}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px;resize:vertical}
+[hidden]{display:none!important}
+</style></head><body>
+<section id="login" style="max-width:520px;margin:8vh auto;padding:28px;background:var(--paper);border-radius:12px;box-shadow:0 8px 30px #0001">
+  <h1>Mathematics 3</h1>
+  <h2>Student sign in</h2>
+  <p>Enter your name and student ID to start. No password is required.</p>
+  <form id="loginForm">
+    <label>Full name<br><input id="studentName" required maxlength="80" autocomplete="name" style="width:100%;padding:12px;margin:6px 0 14px;font:inherit"></label>
+    <label>Student ID<br><input id="studentId" required maxlength="40" autocomplete="off" style="width:100%;padding:12px;margin:6px 0 18px;font:inherit"></label>
+    <button class="main" type="submit">Continue to exams</button>
+  </form>
+  <p style="margin-top:24px"><button id="adminOpen" type="button">Admin dashboard</button></p>
+  <p style="font-size:13px;opacity:.75">Demo version: records are saved only in this browser. To collect students' results from different devices, connect a shared online database before publishing.</p>
+</section>
+<section id="adminPanel" hidden style="max-width:900px;margin:30px auto;padding:20px;background:var(--paper)">
+  <h1>Admin dashboard</h1><p>Local demo records from this browser only.</p>
+  <button id="adminBack">Back</button> <button id="exportRecords">Export records (JSON)</button>
+  <div id="adminRows"></div>
+</section>
+<div id="bar" hidden><div id="time"></div><div id="name"></div><div><button id="back">All exams</button> <button id="end" class="main">Finish exam</button></div></div>
+<main id="home" hidden><h1>Mathematics 3</h1><p id="studentWelcome"></p><p>Choose an exam. Each has 14 questions, 70 marks and a 2-hour limit. The timer starts as soon as you open it and keeps running if you leave.</p><div id="list"></div></main>
+<main id="exam" hidden><p id="msg"></p><p>Answer all questions. Take g = 9.8 m/s² where needed. i, j, k are unit vectors. Solve on paper and use the boxes for your answers or notes.</p><div id="qs"></div></main>
+<script>
+const EXAMS=[["Given A = 3i − 4j + 12k, find the magnitude of A and a unit vector in its direction.","If A = 2i + j − k, B = i − 2j + 3k and C = 3i + k, find:\n(a) the resultant A + B + C.\n(b) the magnitude of 2A − B.","Find the angle between the vectors A = i + 2j + 2k and B = 2i + 3j + 6k.","Find the work done by the force F = 3i + 2j − k (N) in moving a particle from the point (1, 1, 2) to the point (4, 3, 1), distances in metres.","If A = 2i + j + k and B = i − j + 2k, find A × B and a unit vector perpendicular to both A and B.","The position vector of a particle is r = t³i + 2t²j + 5tk. Find the velocity and acceleration at t = 1, and their magnitudes.","A particle moves in a straight line such that x = t³ − 6t² + 9t + 2 (x in m, t in s). Find:\n(a) its positions when the velocity vanishes.\n(b) its acceleration at t = 4 s.","A particle moves in a straight line with acceleration f = 6t m/s². It starts from the origin with velocity 4 m/s. Find its velocity and displacement at t = 2 s.","A particle moves in a straight line with acceleration f = 4x + 2. Initially v = 1 m/s at x = 0. Find v when x = 2 m.","A force F = 6t N acts on a body of mass 3 kg which is initially at rest at the origin. Find its velocity and the distance covered after 4 s.","A particle moves according to ẍ = −16x with amplitude 0.5 m. Find the periodic time, the maximum speed and the maximum acceleration.","A particle performs S.H.M. with amplitude 10 cm and period 4 s. Find its maximum speed, and its speed when it is 6 cm from the centre.","A body of mass 4 kg moving at 6 m/s collides with a body of mass 2 kg moving at 3 m/s in the opposite direction. They coalesce after impact. Find their common velocity and the loss in kinetic energy.","A particle is projected horizontally at 20 m/s from a point 78.4 m above a horizontal plane. Find the time of flight, the horizontal distance travelled and the speed on reaching the plane."],["Find the values of λ for which A = λi − 2j + k and B = 2λi + λj − 4k are perpendicular. For the positive value of λ, find a unit vector along A.","Given A = 4i − 3j + k and B = 2i + 2j + k, find the component (scalar projection) of A on B and the projection vector of A on B.","Find the area of the triangle whose vertices are P(1, 1, 1), Q(2, 3, 4) and R(3, 0, −1).","Find the value of m so that the vectors A = 2i − j + k, B = i + 2j − 3k and C = 3i + mj + 5k are coplanar.","Given A = i + j, B = 2i − j + k and C = i + 2j − k:\n(a) find the volume of the parallelepiped with edges A, B and C.\n(b) verify that A × (B × C) = (A·C)B − (A·B)C.","For the curve x = t², y = 2t, z = t³/3, find the unit tangent vector at any time t, then at t = 2.","A particle moves in a straight line such that x = t³ − 4t² + 5t − 2 (m). Find the times at which it is at rest, and the total distance travelled during the first 2 seconds.","A particle moves in a straight line with acceleration f = 2x³ + 2x. At t = 0, x = 0 and v = 1. Find v in terms of x, then x in terms of t.","A particle starts from the origin with velocity 10 m/s and moves in a straight line with a retardation 0.5v². Find v and x as functions of t, and their values at t = 2 s.","A cyclist and bicycle of total mass 100 kg start from rest on a level road. The forward thrust is 400 N and the resistance is 4v² N, where v is the speed in m/s. Find the speed after travelling 25 m.","A particle moves such that x = 6 cos 2t + 8 sin 2t. Prove that the motion is simple harmonic, and find the amplitude, period, initial phase angle, maximum velocity and maximum acceleration.","A particle in S.H.M. has speed 8 m/s at 3 m from the centre and 6 m/s at 4 m from the centre. Find the amplitude and the periodic time.","Two spheres A and B of masses 3 kg and 5 kg move towards each other with speeds 8 m/s and 4 m/s. If e = 0.5, find their velocities after impact, the impulse between them and the loss in kinetic energy.","A particle is projected from a point on a horizontal plane with velocity 49 m/s at an elevation of 30°. Find the time of flight, the greatest height and the range."],["Vectors A, B and C satisfy A + B + C = 0, with |A| = 3, |B| = 5 and |C| = 7. Find the angle between A and B, and |A × B|.","Prove that (A·B)² + |A × B|² = |A|²|B|². Hence find |A × B| if |A| = 2, |B| = 5 and A·B = 6.","Prove that (A + B) · [(B + C) × (C + A)] = 2A · (B × C).","Find the value of λ for which the points (3, 2, 1), (4, λ, 5), (4, 2, −2) and (6, 5, −1) lie in one plane.","A particle moves such that r = a cos ωt i + a sin ωt j + bt k, where a, b and ω are constants.\n(a) Show that its speed and the magnitude of its acceleration are constant.\n(b) Show that the velocity is perpendicular to the acceleration.\n(c) Show that the tangent makes a constant angle with the z-axis.","For the curve R = t i + t² j + (2/3)t³ k:\n(a) find the unit tangent T and show that |dT/dt| = 2/(1 + 2t²).\n(b) find the component of the acceleration at t = 1 in the direction of i − 2j + 2k.","A particle starts from rest at the origin and moves in a straight line with acceleration f = g − kv (g and k positive constants). Find v and x as functions of t, and prove that v + kx = gt.","A particle moves along Ox with acceleration μ(x + a⁴/x³) directed towards O. If it starts from rest at a distance a from O, prove that it reaches O after a time π/(4√μ).","A particle starts from the origin with velocity u and moves in a straight line with a retardation kv³. Prove that v = u/(1 + kux) and t = x/u + kx²/2.","A body of mass 2 kg starts from rest under a constant force of 40 N against a resistance of 0.4v² N. Find its limiting (terminal) speed, and the distance and time needed to reach half of that speed.","A particle in S.H.M. has speeds u and v at distances x₁ and x₂ from the centre (x₂ > x₁). Prove that the period is 2π √[(x₂² − x₁²)/(u² − v²)], and find the amplitude in terms of u, v, x₁ and x₂.","A particle performs S.H.M. of amplitude 10 cm and period 12 s, starting from rest at x = 10 cm. Find:\n(a) the time taken to reach x = 5 cm and its speed there.\n(b) the time taken to move from x = 5 cm to x = −5√3 cm.","Three spheres A, B and C of masses m, 2m and 4m lie in a straight line, B and C at rest. A is projected towards B with speed u. If e = 0.5 for all impacts, find the final velocities, show that no further impacts occur, and find the total loss in kinetic energy.","A particle is projected with velocity 19.6 m/s at 30° above the horizontal from the top of a cliff 39.2 m high. Find the time to reach the ground, the horizontal distance travelled, and the magnitude and direction of the velocity on impact."]],NAMES=['Exam 1: Easy','Exam 2: Medium','Exam 3: Advanced'],LIMIT=72e5;
+const $=i=>document.getElementById(i);let S={},cur=null,armed=null;
+try{S=JSON.parse(localStorage.getItem('math3'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('math3',JSON.stringify(S));
+if(student){let r={};try{r=JSON.parse(localStorage.getItem('math3_records'))||{}}catch(e){}
+r[student.id]=r[student.id]||{name:student.name,id:student.id,exams:{}};
+r[student.id].name=student.name;r[student.id].exams[cur]={done:!!(S[cur]&&S[cur].done),answers:(S[cur]&&S[cur].a)||[]};
+localStorage.setItem('math3_records',JSON.stringify(r));}}catch(e){}};
+
+let student = null;
+try { student = JSON.parse(sessionStorage.getItem('math3_student') || 'null'); } catch(e) {}
+function showLogin(){ $('login').hidden=false; $('home').hidden=true; $('exam').hidden=true; $('bar').hidden=true; $('adminPanel').hidden=true; }
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name=$('studentName').value.trim(), id=$('studentId').value.trim();
+  if(!name || !id) return;
+  student={name,id}; sessionStorage.setItem('math3_student',JSON.stringify(student));
+  const key='math3_records'; let records={}; try{records=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+  records[id]=records[id]||{name,id,exams:{}};
+  records[id].name=name; localStorage.setItem(key,JSON.stringify(records));
+  $('login').hidden=true; home();
+});
+$('adminOpen').onclick=()=>{
+  const pin=prompt('Admin demo PIN:');
+  if(pin!=='2468'){alert('Incorrect PIN.');return;}
+  $('login').hidden=true;$('home').hidden=true;$('exam').hidden=true;$('bar').hidden=true;$('adminPanel').hidden=false;
+  let records={};try{records=JSON.parse(localStorage.getItem('math3_records'))||{}}catch(e){}
+  const rows=$('adminRows');rows.innerHTML='';
+  Object.values(records).forEach(r=>{
+    const box=document.createElement('article');
+    const title=document.createElement('h3');title.textContent=r.name+' — ID: '+r.id;box.append(title);
+    Object.entries(r.exams||{}).forEach(([i,x])=>{
+      const p=document.createElement('p');p.textContent=NAMES[Number(i)]+': '+(x.done?'Submitted':'In progress');
+      box.append(p);
+      (x.answers||[]).forEach((a,n)=>{if(a){const q=document.createElement('p');q.textContent='Q'+(n+1)+': '+a;box.append(q)}})
+    });
+    rows.append(box);
+  });
+  if(!rows.children.length) rows.textContent='No student records in this browser yet.';
+};
+$('adminBack').onclick=showLogin;
+$('exportRecords').onclick=()=>{
+  const data=localStorage.getItem('math3_records')||'{}';
+  const blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='math3-student-records.json';a.click();URL.revokeObjectURL(a.href);
+};
+
+function home(){if(!student){showLogin();return;}cur=null;$('login').hidden=true;$('adminPanel').hidden=true;$('bar').hidden=$('exam').hidden=true;$('home').hidden=false;$('studentWelcome').textContent='Signed in: '+student.name+' | ID: '+student.id;$('list').innerHTML='';
+NAMES.forEach((n,i)=>{const b=document.createElement('button');b.className='pick';const s=S[i];
+b.textContent=(s?(s.done||Date.now()>=s.end?'Review ':'Resume '):'Start ')+n;b.onclick=()=>open_(i);$('list').append(b)})}
+function open_(i){cur=i;if(!S[i]){S[i]={end:Date.now()+LIMIT,a:[]};save()}
+$('home').hidden=true;$('bar').hidden=$('exam').hidden=false;$('name').textContent=NAMES[i];$('qs').innerHTML='';
+EXAMS[i].forEach((q,n)=>{const c=document.createElement('article'),p=document.createElement('p'),t=document.createElement('textarea');
+p.textContent='Q'+(n+1)+'. [5 marks]  '+q;t.value=S[i].a[n]||'';t.setAttribute('aria-label','Answer to question '+(n+1));t.oninput=()=>{S[i].a[n]=t.value;save()};c.append(p,t);$('qs').append(c)});
+disarm();tick();scrollTo(0,0)}
+function disarm(){clearTimeout(armed);armed=null;$('end').textContent='Finish exam'}
+function tick(){if(cur===null)return;const s=S[cur];if(!s.done&&Date.now()>=s.end){s.done=s.end;save()}
+const left=Math.max(0,Math.ceil((s.end-(s.done||Date.now()))/1000));
+$('time').textContent=[left/3600,left/60%60,left%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');
+$('time').className=left<=600?'low':'';document.querySelectorAll('textarea').forEach(t=>t.readOnly=!!s.done);
+$('msg').textContent=s.done?(left?'You finished the exam. Your answers are locked.':'Time is up. Your answers are locked.'):'';
+if(s.done){$('end').textContent=armed?'Click again to erase and restart':'Restart exam'}}
+$('end').onclick=()=>{const s=S[cur];if(!armed){armed=setTimeout(()=>{disarm();tick()},4000);if(s.done)tick();else $('end').textContent='Click again to finish';return}
+const done=s.done;disarm();if(done){delete S[cur];open_(cur)}else{s.done=Date.now();save();tick();scrollTo(0,0)}};
+$('back').onclick=home;setInterval(tick,500);if(student){$('login').hidden=true;home();}else{showLogin();}
+</script></body></html>
